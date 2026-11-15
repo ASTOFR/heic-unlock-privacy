@@ -1,42 +1,113 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<title>HEIC Unlock — Privacy Policy</title>
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>HEIC Unlock — Privacy Policy / Politique de confidentialité</title>
 <style>
-  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1F2430; }
-  h1 { font-size: 1.6em; }
-  h2 { font-size: 1.15em; margin-top: 1.8em; }
-  .updated { color: #6B7280; font-size: 0.9em; }
+  :root { color-scheme: light dark; --bg:#ffffff; --text:#1f2430; --muted:#5b6270; --line:#d6d9e0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1f1f1f; --text:#f3f3f3; --muted:#c4c4c4; --line:#444; } }
+  body { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; max-width: 720px; margin: 32px auto;
+         padding: 0 20px; line-height: 1.6; background: var(--bg); color: var(--text); }
+  h1 { font-size: 1.6em; margin-bottom: .2em; } h2 { font-size: 1.1em; margin-top: 1.7em; }
+  .updated, .foot { color: var(--muted); font-size: .9em; }
+  nav { margin: 12px 0 22px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  nav a { margin-right: 18px; color: inherit; font-weight: 600; }
+  /* Langue : English par défaut ; « #fr » / « #fr-dark » / « #fr-light » affichent le français ; « #en… » l'anglais.
+     Thème : « -dark » / « -light » forcent la nuit / le jour (l'appli passe son propre choix, sans script) ; sinon thème de Windows. */
+  section { display: none; }
+  #en { display: block; }
+  body:has(#fr:target, #fr-dark:target, #fr-light:target) #en { display: none; }
+  body:has(#fr:target, #fr-dark:target, #fr-light:target) #fr { display: block; }
+  :root:has(#en-dark:target, #fr-dark:target) { color-scheme: dark; --bg:#1f1f1f; --text:#f3f3f3; --muted:#c4c4c4; --line:#444; }
+  :root:has(#en-light:target, #fr-light:target) { color-scheme: light; --bg:#ffffff; --text:#1f2430; --muted:#5b6270; --line:#d6d9e0; }
+  .anchor { position: absolute; width: 0; height: 0; overflow: hidden; }  ul { padding-left: 1.2em; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .95em; }
 </style>
 </head>
 <body>
+<i class="anchor" id="en-dark"></i><i class="anchor" id="en-light"></i><i class="anchor" id="fr-dark"></i><i class="anchor" id="fr-light"></i>
+<nav aria-label="Language / Langue"><a href="#en" lang="en">English</a><a href="#fr" lang="fr">Français</a></nav>
 
+<section id="en" lang="en">
 <h1>HEIC Unlock — Privacy Policy</h1>
-<p class="updated">Last updated: August 2026</p>
+<p class="updated">Last updated: November 2026 (HEIC Unlock 2.0)</p>
 
 <p><strong>HEIC Unlock does not collect, store, or transmit any personal data.</strong></p>
 
 <h2>What the app does with your files</h2>
-<p>HEIC Unlock converts .HEIC/.HEIF image files that you select or drag into the app to .JPG or .PNG. All processing happens locally on your PC. Your photos are never uploaded, transmitted over a network, or sent to any server — the app makes no network calls at all.</p>
+<p>HEIC Unlock converts HEIC/HEIF/HIF photos (and AVIF or WebP images) that you select or drag into the app to JPG, PNG, WebP or PDF. All processing happens locally on your PC. Your photos are never uploaded, transmitted over a network, or sent to any server: HEIC Unlock does not connect to the Internet. Your original photos are never modified; the app always writes new files.</p>
+
+<h2>Location and photo information</h2>
+<p>By default, HEIC Unlock removes the GPS location from the converted copies and keeps the capture date. You can instead keep all photo information, or remove all of it, in the settings.</p>
+
+<h2>What the app stores on your PC</h2>
+<ul>
+<li>The converted files you ask for, saved next to your originals or in the folder you choose.</li>
+<li>A small settings file (<code>settings.json</code>) in the app's private data folder, containing your choices: output format, quality, size, which photo information to keep, output folder, file-name rule and language. It stays on your PC and is removed when you uninstall the app.</li>
+<li>Temporary files while a conversion is running (hidden files next to the destination, and a temporary folder for PDFs). They are deleted when the conversion finishes or is cancelled.</li>
+</ul>
+<p>HEIC Unlock keeps no history of your photos, file names or conversions.</p>
 
 <h2>Data collection</h2>
 <p>HEIC Unlock does not collect any data about you or your device. There is no analytics, no telemetry, no crash reporting, no advertising SDK, and no account or sign-in of any kind.</p>
 
-<h2>Data storage</h2>
-<p>The only files HEIC Unlock creates are the converted JPG/PNG images you explicitly ask it to create, saved either next to your original files or in a folder you choose. Nothing is stored anywhere else, on your device or off it.</p>
+<h2>Purchase and Microsoft</h2>
+<p>HEIC Unlock is sold through the Microsoft Store. The purchase, payment and licence are handled by Microsoft under its own privacy statement. As the publisher, we only receive the anonymous, aggregated statistics that Microsoft provides.</p>
+
+<h2>Windows components</h2>
+<p>The app window is drawn by the Microsoft Edge WebView2 Runtime, a component of Windows that is governed by Microsoft's privacy statement. HEIC Unlock sends it no data, and every page it displays comes from the app's own files, with no external resource.</p>
 
 <h2>Third parties</h2>
-<p>HEIC Unlock does not share data with third parties, because it does not collect any in the first place.</p>
+<p>HEIC Unlock does not share data with third parties, because it does not collect any. The open-source components it uses, and their licences, are listed in the app under “Open-source licences”.</p>
 
 <h2>Changes to this policy</h2>
-<p>If this policy ever changes — for example if a future version adds an optional online feature — this page will be updated and the "Last updated" date above will reflect it.</p>
+<p>If this policy ever changes — for example if a future version adds an optional online feature — this page will be updated and the “Last updated” date above will reflect it.</p>
 
 <h2>Contact</h2>
 <p>Questions about this policy or the app: <a href="mailto:clearbudget_studio@outlook.com">clearbudget_studio@outlook.com</a></p>
+<p class="foot">HEIC Unlock is published by Optima Production.</p>
+</section>
 
-<p style="margin-top: 3em; color: #6B7280; font-size: 0.9em;">HEIC Unlock is published by Optima Prod Studio.</p>
+<section id="fr" lang="fr">
+<h1>HEIC Unlock — Politique de confidentialité</h1>
+<p class="updated">Dernière mise à jour : novembre 2026 (HEIC Unlock 2.0)</p>
 
+<p><strong>HEIC Unlock ne collecte, ne conserve et ne transmet aucune donnée personnelle.</strong></p>
+
+<h2>Ce que fait l'appli de vos fichiers</h2>
+<p>HEIC Unlock convertit en JPG, PNG, WebP ou PDF les photos HEIC/HEIF/HIF (et les images AVIF ou WebP) que vous sélectionnez ou glissez dans l'appli. Tout le traitement se fait localement sur votre PC. Vos photos ne sont jamais envoyées, ni par réseau ni vers un serveur : HEIC Unlock ne se connecte pas à Internet. Vos photos d'origine ne sont jamais modifiées ; l'appli écrit toujours de nouveaux fichiers.</p>
+
+<h2>Position et informations des photos</h2>
+<p>Par défaut, HEIC Unlock retire la position GPS des copies converties et garde la date de prise de vue. Vous pouvez, dans les réglages, tout garder ou tout supprimer à la place.</p>
+
+<h2>Ce que l'appli enregistre sur votre PC</h2>
+<ul>
+<li>Les fichiers convertis que vous demandez, enregistrés à côté de vos originaux ou dans le dossier que vous choisissez.</li>
+<li>Un petit fichier de réglages (<code>settings.json</code>) dans le dossier de données privé de l'appli, qui contient vos choix : format, qualité, taille, informations des photos à garder, dossier de sortie, règle de nommage et langue. Il reste sur votre PC et disparaît quand vous désinstallez l'appli.</li>
+<li>Des fichiers temporaires pendant une conversion (fichiers cachés à côté de la destination et dossier temporaire pour les PDF). Ils sont supprimés à la fin de la conversion ou si vous l'annulez.</li>
+</ul>
+<p>HEIC Unlock ne garde aucun historique de vos photos, de leurs noms ou de vos conversions.</p>
+
+<h2>Collecte de données</h2>
+<p>HEIC Unlock ne collecte aucune donnée sur vous ni sur votre appareil. Il n'y a ni statistiques d'usage, ni télémétrie, ni rapport de plantage, ni publicité, ni compte ou connexion d'aucune sorte.</p>
+
+<h2>Achat et Microsoft</h2>
+<p>HEIC Unlock est vendu par le Microsoft Store. L'achat, le paiement et la licence sont gérés par Microsoft selon sa propre déclaration de confidentialité. En tant qu'éditeur, nous ne recevons que les statistiques anonymes et agrégées fournies par Microsoft.</p>
+
+<h2>Composants de Windows</h2>
+<p>La fenêtre de l'appli est dessinée par le Runtime Microsoft Edge WebView2, un composant de Windows soumis à la déclaration de confidentialité de Microsoft. HEIC Unlock ne lui envoie aucune donnée, et toutes les pages affichées proviennent des fichiers de l'appli, sans aucune ressource externe.</p>
+
+<h2>Tiers</h2>
+<p>HEIC Unlock ne partage aucune donnée avec des tiers, puisqu'il n'en collecte aucune. Les composants open source utilisés et leurs licences figurent dans l'appli, sous « Licences open source ».</p>
+
+<h2>Modifications de cette politique</h2>
+<p>Si cette politique change un jour — par exemple si une version future ajoute une fonction en ligne facultative — cette page sera mise à jour et la date de « dernière mise à jour » ci-dessus l'indiquera.</p>
+
+<h2>Contact</h2>
+<p>Questions sur cette politique ou sur l'appli : <a href="mailto:clearbudget_studio@outlook.com">clearbudget_studio@outlook.com</a></p>
+<p class="foot">HEIC Unlock est publié par Optima Production.</p>
+</section>
 </body>
 </html>
